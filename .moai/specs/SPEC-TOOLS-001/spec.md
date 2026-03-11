@@ -364,3 +364,73 @@ NEXTAUTH_URL=               # 배포 URL (production)
 | REQ-DEPLOY-* | Phase 5: Deploy | AC-DEPLOY-* |
 | REQ-PERF-* | Phase 5: Deploy | AC-PERF-* |
 | REQ-SEC-* | Phase 3-5 (전구간) | AC-SEC-* |
+
+---
+
+## Implementation Notes (구현 완료)
+
+### Phase 2-4 Implementation Status: ✅ COMPLETE
+
+#### Phase 2: Developer Tools (7개 도구)
+- 코드 포매터, Diff 비교, 해시 생성기, JSON 포매터
+- 인코더/디코더, RegEx 테스터, JWT 디코더
+- 모든 도구 클라이언트 사이드 처리 구현 완료
+- 실시간 입력 처리 및 복사 기능 구현
+
+#### Phase 3: Authentication & User Features
+- **NextAuth.js v5 Google OAuth 통합**
+  - Google 로그인/로그아웃 구현
+  - 사용자 세션 관리 (Drizzle ORM 어댑터)
+  - 보호된 라우트 미들웨어
+- **도구 히스토리 저장**
+  - tool_history 테이블 활용
+  - 로그인한 사용자 자동 추적
+  - 날짜별 그룹화 표시
+- **즐겨찾기 관리**
+  - favorites 테이블 활용
+  - 토글 형식 추가/제거
+  - 프로필 페이지에서 관리
+- **비로그인 사용자 로컬 저장소**
+  - localStorage에 최근 본 도구 10개 추적
+  - 홈페이지에서 빠른 접근 제공
+
+#### Phase 4: Community Board
+- **게시판 CRUD**
+  - posts, comments 테이블 활용
+  - 카테고리별 분류 (도구 제안, Q&A, 자유게시판)
+  - 페이지네이션 지원
+- **글 작성/수정/삭제**
+  - 로그인한 사용자만 접근 가능
+  - 작성자만 수정/삭제 가능
+  - Zod 스키마 입력 검증
+- **댓글 시스템**
+  - 게시글 하단 댓글 표시
+  - 작성자 본인 댓글 수정/삭제
+  - 실시간 댓글 추가
+- **조회수 추적**
+  - 게시글 조회 시 view_count 증가
+  - 인기 게시글 파악 가능
+
+### Infrastructure & Quality
+
+#### 기술 스택 확정
+- Next.js 16 (App Router, React 19)
+- TypeScript strict mode
+- Tailwind CSS v4 + shadcn/ui
+- NeonDB (Serverless PostgreSQL)
+- Drizzle ORM + NextAuth.js v5
+- Vercel 배포
+
+#### 테스트 & 품질
+- Vitest + Playwright 테스트 스택 구성
+- 646개 테스트 통과
+- 42페이지 빌드 성공
+- TypeScript strict 컴파일 검증
+- 다크모드 지원 (next-themes)
+
+#### UI/UX 구현
+- shadcn/ui 기반 커스텀 테마 적용
+- 화이트/라이트 그레이 + 인디고/슬레이트 포인트 컬러
+- Geist 폰트 적용
+- 반응형 디자인 (320px - 1920px)
+- 접근성 고려 (키보드 네비게이션 지원)

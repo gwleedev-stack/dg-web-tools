@@ -12,9 +12,13 @@ import ToolLayout from '@/components/tools/ToolLayout'
 import { decodeJwt, getExpirationStatus } from '@/lib/tools/jwt'
 import { copyToClipboard } from '@/lib/utils/clipboard'
 import { useDebounce } from '@/hooks/useDebounce'
+import { useToolHistory } from '@/hooks/useToolHistory'
 
 export default function JwtPage() {
   const [token, setToken] = useState('')
+
+  // 사용 기록 저장 훅
+  useToolHistory('jwt')
 
   // 300ms 디바운스로 실시간 처리
   const debouncedToken = useDebounce(token, 300)
@@ -46,6 +50,7 @@ export default function JwtPage() {
     <ToolLayout
       title="JWT 디코더"
       description="JWT 토큰을 디코딩하고 분석합니다"
+      toolSlug="jwt"
     >
       <div className="space-y-4">
         {/* 토큰 입력 */}

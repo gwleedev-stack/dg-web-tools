@@ -1,0 +1,121 @@
+'use client'
+
+/**
+ * SQL 포매터 도구 페이지
+ *
+ * @MX:NOTE - 클라이언트 사이드 SQL 포맷팅, 다양한 SQL 방언 지원
+ */
+import { useState, useCallback } from 'react'
+import { toast } from 'sonner'
+import ToolLayout from '@/components/tools/ToolLayout'
+import { formatSql, type SqlDialect } from '@/lib/tools/sql-formatter'
+import { copyToClipboard } from '@/lib/utils/clipboard'
+
+const DIALECTS: { value: SqlDialect; label: string }[] = [
+  { value: 'sql', label: 'SQL (표준)' },
+  { value: 'mysql', label: 'MySQL' },
+  { value: 'postgresql', label: 'PostgreSQL' },
+  { value: 'bigquery', label: 'BigQuery' },
+]
+
+export default function SqlFormatterPage() {
+  const [input, setInput] = useState('')
+  const [output, setOutput] = useState('')
+  const [dialect, setDialect] = useState<SqlDialect>('sql')
+
+  const handleFormat = useCallback(() => {
+    if (!input.trim()) return
+
+    const result = formatSql(input, dialect)
+    if (result.error) {
+      toast.error(result.error)
+      return
+    }
+    setOutput(result.output)
+  }, [input, dialect])
+
+  const handleCopy = useCallback(async () => {
+    if (!output) return
+    try {
+      await copyToClipboard(output)
+      toast.success('클립보드에 복사되었습니다')
+    } catch {
+      toast.error('복사에 실패했습니다')
+    }
+  }, [output])
+
+  return (
+    <ToolLayout
+      title="SQL 포매터"
+      description="SQL 쿼리를 보기 좋게 포맷합니다. 다양한 SQL 방언을 지원합니다."
+      toolSlug="sql-formatter"
+    >
+      <div className="space-y-4">
+        {/* 입력 섹션 */}
+        <div>
+          <label htmlFor="sql-input" className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
+            SQL 입력
+          </label>
+          <textarea
+            id="sql-input"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="SELECT id, name FROM users WHERE id = 1"
+            aria-label="SQL 입력"
+            className="w-full rounded-lg border border-gray-300 bg-white p-3 font-mono text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100"
+            rows={10}
+          />
+        </div>
+
+        {/* 옵션 및 버튼 섹션 */}
+        <div className="flex flex-wrap items-center gap-3">
+          {/* 방언 선택 */}
+          <div className="flex items-center gap-2">
+            <label htmlFor="dialect-select" className="text-sm text-gray-600 dark:text-gray-400">
+              방언:
+            </label>
+            <select
+              id="dialect-select"
+              value={dialect}
+              onChange={(e) => setDialect(e.target.value as SqlDialect)}
+              className="rounded border border-gray-300 px-2 py-1 text-sm dark:border-gray-700 dark:bg-gray-900"
+            >
+              {DIALECTS.map((d) => (
+                <option key={d.value} value={d.value}>
+                  {d.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* 포맷 버튼 */}
+          <button
+            onClick={handleFormat}
+            disabled={!input.trim()}
+            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+          >
+            포맷
+          </button>
+        </div>
+
+        {/* 출력 섹션 */}
+        {output && (
+          <div>
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">결과</span>
+              <button
+                onClick={handleCopy}
+                className="rounded border border-gray-300 px-2 py-1 text-xs text-gray-600 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-800"
+              >
+                복사
+              </button>
+            </div>
+            <pre className="overflow-auto rounded-lg border border-gray-200 bg-gray-50 p-3 font-mono text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100">
+              {output}
+            </pre>
+          </div>
+        )}
+      </div>
+    </ToolLayout>
+  )
+}

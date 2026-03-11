@@ -12,8 +12,8 @@ describe('TOOLS_REGISTRY', () => {
     expect(Array.isArray(TOOLS_REGISTRY)).toBe(true)
   })
 
-  it('should have exactly 7 tools', () => {
-    expect(TOOLS_REGISTRY).toHaveLength(7)
+  it('should have exactly 31 tools', () => {
+    expect(TOOLS_REGISTRY).toHaveLength(31) // 7 existing + 24 new
   })
 
   it('should have required fields for each tool', () => {
@@ -76,9 +76,8 @@ describe('TOOLS_REGISTRY', () => {
     expect(uniqueSlugs.size).toBe(TOOLS_REGISTRY.length)
   })
 
-  it('should have all tools in developer category', () => {
-    TOOLS_REGISTRY.forEach((tool) => {
-      expect(tool.category).toBe('developer')
-    })
+  it('should have 15 tools in developer category', () => {
+    const devTools = TOOLS_REGISTRY.filter(t => t.category === 'developer')
+    expect(devTools).toHaveLength(15) // 7 existing + 8 new
   })
 })

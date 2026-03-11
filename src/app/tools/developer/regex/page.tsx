@@ -11,6 +11,7 @@ import ToolLayout from '@/components/tools/ToolLayout'
 import { validateRegex, extractMatches, extractCaptureGroups } from '@/lib/tools/regex'
 import { copyToClipboard } from '@/lib/utils/clipboard'
 import { useDebounce } from '@/hooks/useDebounce'
+import { useToolHistory } from '@/hooks/useToolHistory'
 
 export default function RegexPage() {
   const [pattern, setPattern] = useState('')
@@ -19,6 +20,9 @@ export default function RegexPage() {
   const [flagM, setFlagM] = useState(false)
   const [flagS, setFlagS] = useState(false)
   const [testText, setTestText] = useState('')
+
+  // 사용 기록 저장 훅
+  useToolHistory('regex')
 
   // 300ms 디바운스로 실시간 처리
   const debouncedPattern = useDebounce(pattern, 300)
@@ -94,6 +98,7 @@ export default function RegexPage() {
     <ToolLayout
       title="RegEx 테스터"
       description="정규 표현식을 실시간으로 테스트합니다"
+      toolSlug="regex"
     >
       <div className="space-y-4">
         {/* 패턴 입력 */}

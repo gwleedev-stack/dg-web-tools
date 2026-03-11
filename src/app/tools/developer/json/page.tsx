@@ -3,13 +3,14 @@
 /**
  * JSON 포매터 도구 페이지
  *
- * @MX:NOTE - 클라이언트 사이드 JSON 포맷팅, 실시간 유효성 검증
+ * @MX:NOTE - 클라이언트 사이드 JSON 포맷팅, 실시간 유효성 검증, 로그인 사용자에게 사용 기록 저장
  */
 import { useState, useCallback } from 'react'
 import { toast } from 'sonner'
 import ToolLayout from '@/components/tools/ToolLayout'
 import { validateJson, formatJson, minifyJson } from '@/lib/tools/json-formatter'
 import { copyToClipboard } from '@/lib/utils/clipboard'
+import { useToolHistory } from '@/hooks/useToolHistory'
 
 // 들여쓰기 옵션 타입
 type IndentOption = 2 | 4 | 'tab'
@@ -18,6 +19,9 @@ export default function JsonFormatterPage() {
   const [input, setInput] = useState('')
   const [output, setOutput] = useState('')
   const [indent, setIndent] = useState<IndentOption>(2)
+
+  // 사용 기록 저장 훅
+  const { saveUsage } = useToolHistory('json')
 
   // 입력 변경 핸들러 (실시간 유효성 검증)
   const handleInputChange = useCallback((value: string) => {
@@ -43,7 +47,9 @@ export default function JsonFormatterPage() {
       return
     }
     setOutput(result.output)
-  }, [input, indent])
+    // 사용 기록 저장
+    saveUsage({ action: 'format', indent })
+  }, [input, indent, saveUsage])
 
   // 최소화 버튼 핸들러
   const handleMinify = useCallback(() => {
@@ -55,7 +61,9 @@ export default function JsonFormatterPage() {
       return
     }
     setOutput(result.output)
-  }, [input])
+    // 사용 기록 저장
+    saveUsage({ action: 'minify' })
+  }, [input, saveUsage])
 
   // 복사 버튼 핸들러
   const handleCopy = useCallback(async () => {
@@ -72,6 +80,7 @@ export default function JsonFormatterPage() {
     <ToolLayout
       title="JSON 포매터"
       description="JSON을 정렬하고 유효성을 검사합니다"
+      toolSlug="json"
     >
       <div className="space-y-4">
         {/* 입력 섹션 */}

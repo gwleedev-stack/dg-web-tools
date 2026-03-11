@@ -24,6 +24,7 @@
   },
   "include": [
     "next-env.d.ts",
+    "src/__tests__/vitest-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",

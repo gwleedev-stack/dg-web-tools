@@ -10,6 +10,7 @@ import { toast } from 'sonner'
 import ToolLayout from '@/components/tools/ToolLayout'
 import { computeDiff, getDiffStats, type DiffPart } from '@/lib/tools/diff'
 import { copyToClipboard } from '@/lib/utils/clipboard'
+import { useToolHistory } from '@/hooks/useToolHistory'
 
 // 뷰 모드 타입
 type ViewMode = 'inline' | 'side-by-side'
@@ -18,6 +19,9 @@ export default function DiffPage() {
   const [original, setOriginal] = useState('')
   const [modified, setModified] = useState('')
   const [viewMode, setViewMode] = useState<ViewMode>('inline')
+
+  // 사용 기록 저장 훅
+  useToolHistory('diff')
 
   // Diff 계산
   const diffResult = original || modified ? computeDiff(original, modified) : null
@@ -82,6 +86,7 @@ export default function DiffPage() {
     <ToolLayout
       title="코드 비교"
       description="두 텍스트의 차이점을 시각적으로 비교합니다"
+      toolSlug="diff"
     >
       <div className="space-y-4">
         {/* 뷰 모드 선택 */}

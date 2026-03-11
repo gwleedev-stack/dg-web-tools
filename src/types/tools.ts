@@ -1,7 +1,7 @@
 /**
  * Tool type definitions
  */
-export type ToolCategory = 'developer' | 'text' | 'image' | 'network'
+export type ToolCategory = 'developer' | 'utility' | 'design' | 'converter' | 'text' | 'number' | 'web'
 
 export interface Tool {
   slug: string

@@ -10,6 +10,7 @@ import { toast } from 'sonner'
 import ToolLayout from '@/components/tools/ToolLayout'
 import type { FormatterLanguage } from '@/lib/tools/formatter'
 import { copyToClipboard } from '@/lib/utils/clipboard'
+import { useToolHistory } from '@/hooks/useToolHistory'
 
 export default function FormatterPage() {
   const [input, setInput] = useState('')
@@ -17,6 +18,9 @@ export default function FormatterPage() {
   const [language, setLanguage] = useState<FormatterLanguage>('javascript')
   const [tabWidth, setTabWidth] = useState<2 | 4>(2)
   const [isLoading, setIsLoading] = useState(false)
+
+  // 사용 기록 저장 훅
+  useToolHistory('formatter')
 
   // 포맷 버튼 핸들러
   const handleFormat = useCallback(async () => {
@@ -59,6 +63,7 @@ export default function FormatterPage() {
     <ToolLayout
       title="코드 포매터"
       description="HTML, CSS, JS, JSON 코드를 자동으로 정렬합니다"
+      toolSlug="formatter"
     >
       <div className="space-y-4">
         {/* 옵션 섹션 */}

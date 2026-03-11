@@ -18,6 +18,7 @@ import {
 } from '@/lib/tools/encoder'
 import { copyToClipboard } from '@/lib/utils/clipboard'
 import { useDebounce } from '@/hooks/useDebounce'
+import { useToolHistory } from '@/hooks/useToolHistory'
 
 // 인코딩 타입
 type EncodingType = 'base64' | 'url' | 'html'
@@ -28,6 +29,9 @@ export default function EncoderPage() {
   const [input, setInput] = useState('')
   const [encodingType, setEncodingType] = useState<EncodingType>('base64')
   const [direction, setDirection] = useState<Direction>('encode')
+
+  // 사용 기록 저장 훅
+  useToolHistory('encoder')
 
   // 300ms 디바운스로 실시간 처리
   const debouncedInput = useDebounce(input, 300)
@@ -75,6 +79,7 @@ export default function EncoderPage() {
     <ToolLayout
       title="인코더/디코더"
       description="Base64, URL 인코딩을 변환합니다"
+      toolSlug="encoder"
     >
       <div className="space-y-4">
         {/* 옵션 섹션 */}

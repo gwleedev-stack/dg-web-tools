@@ -11,6 +11,7 @@ import { toast } from 'sonner'
 import ToolLayout from '@/components/tools/ToolLayout'
 import { md5, sha256, sha512, bcryptHash } from '@/lib/tools/hash'
 import { copyToClipboard } from '@/lib/utils/clipboard'
+import { useToolHistory } from '@/hooks/useToolHistory'
 
 // 해시 알고리즘 타입
 type HashAlgorithm = 'md5' | 'sha256' | 'sha512' | 'bcrypt'
@@ -21,6 +22,9 @@ export default function HashPage() {
   const [bcryptRounds, setBcryptRounds] = useState(10)
   const [result, setResult] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+
+  // 사용 기록 저장 훅
+  useToolHistory('hash')
 
   // 해시 생성 핸들러
   const handleHash = useCallback(async () => {
@@ -73,6 +77,7 @@ export default function HashPage() {
     <ToolLayout
       title="해시 생성기"
       description="MD5, SHA-256, bcrypt 등 해시를 생성합니다"
+      toolSlug="hash"
     >
       <div className="space-y-4">
         {/* 알고리즘 선택 */}

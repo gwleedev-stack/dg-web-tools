@@ -5,6 +5,11 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import React from 'react'
 
+// NextAuth session mock
+vi.mock('next-auth/react', () => ({
+  useSession: () => ({ data: null, status: 'unauthenticated' }),
+}))
+
 // 클립보드 mock
 vi.mock('@/lib/utils/clipboard', () => ({
   copyToClipboard: vi.fn().mockResolvedValue(undefined),
@@ -17,6 +22,11 @@ vi.mock('sonner', () => ({
     error: vi.fn(),
   },
   Toaster: () => null,
+}))
+
+// useToolHistory mock
+vi.mock('@/hooks/useToolHistory', () => ({
+  useToolHistory: () => ({ saveUsage: vi.fn() }),
 }))
 
 // 동적 import를 위한 JSON 포매터 페이지 import
